@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ModuleFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-	<UiMod name="CPlusCrowdFilter" version="0.1" date="10/02/2026">
+	<UiMod name="CPlusCrowdFilter" version="0.2" date="11/29/2026">
 
 		<Author name="BrauneRatte" />
-		<Description text="Filters for crowded places: hides the damage numbers of blue names, the object handles of all but enemies and your own pets, and the spell words overhead of whom you choose; and a light blue arrow over yourself" />
+		<Description text="Filters for crowded places: hides the damage numbers of blue names, the object handles of all but enemies and your own pets, and the spell words overhead of whom you choose; and a light blue arrow over yourself; and an icon for CLifeUI's poison message toggle" />
 
 		<Dependencies>
 			<Dependency name="ClfCommon" />

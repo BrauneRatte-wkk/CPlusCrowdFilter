@@ -701,6 +701,7 @@ local ACTIONS = {
 	{ 6016, 876016, 3009, 4009, L"script CPlusCrowdFilter.toggleHandles()" },
 	{ 6033, 876033, 3026, 4026, L"script CPlusCrowdFilter.cycleSpells()" },
 	{ 6034, 876034, 3027, 4027, L"script CPlusCrowdFilter.toggleSelfArrow()" },
+	{ 6041, 876041, 3034, 4034, L"script ClfTextParse.togglePoisonMsg()" },
 }
 
 --[[

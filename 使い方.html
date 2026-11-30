@@ -71,13 +71,14 @@
   </nav>
 
   <h2 id="what">1. これは何か</h2>
-  <p>大規模なイベントのように人が多い場所で、画面に出る物を減らしたり、自分を見つけやすくしたりする機能の集まりです。どれもアイコンで ON／OFF でき、初めは OFF です（自分の頭上の窓の付け直しだけは、いつも働きます）。</p>
+  <p>大規模なイベントのように人が多い場所で、画面に出る物を減らしたり、自分を見つけやすくしたりする機能の集まりです。どれもアイコンで ON／OFF でき、初めは OFF です（自分の頭上の窓の付け直しだけは、いつも働きます。毒の表示 切替は CLifeUI の設定をそのまま切り替えるので、今の状態は CLifeUI の設定のままです。CLifeUI の初めの状態は ON＝毒の文が出る状態で、ほかの 4 つと逆に OFF が隠す側です）。</p>
   <table>
     <tr><th>機能</th><th>すること</th></tr>
     <tr><td>味方ダメージ 表示切替</td><td>ON の間、味方（青ネーム）が受けたダメージの数字を出しません。自分と自分のペット・召喚のダメージは出します。</td></tr>
     <tr><td>オブハン フィルタ切替</td><td>ON の間、オブハン（物の名前の札）を、敵（灰・赤ネーム）と自分のペット・召喚だけにします。</td></tr>
     <tr><td>頭上の詠唱 出し分け</td><td>頭上に出る呪文の詠唱を、話した人で出し分けます（全員／自分とパーティ／自分だけ／全部隠す）。</td></tr>
     <tr><td>自分の矢印</td><td>ON の間、自分の頭の上に水色の矢印を出し続けます。人の多い所で自分を見失わないためのものです。</td></tr>
+    <tr><td>毒の表示 切替（CLifeUI）</td><td>CLifeUI にもとからある機能を、アイコンで押せるようにしたものです。他のプレイヤー・敵・他のプレイヤーのペットの毒の文を、頭上に出すかを切り替えます。自分・自分のペット・パーティの仲間の分はいつも出ます。</td></tr>
     <tr><td>自分の頭上の窓の付け直し</td><td>リコールなどのあとに自分の発言や詠唱が頭上に出なくなることがあるのを、自分が話すたびに直します。切り替えはありません。</td></tr>
   </table>
   <p>画面の表示を変えるだけです。ゲームの操作を自動で行うことはありません（<a href="#safety">安全について</a>）。</p>
@@ -159,7 +160,8 @@
     </svg>
     <figcaption>左から右へ流れます。<b>OFF の間</b>、フィルターは何も止めずにそのまま CLifeUI へ渡すので、CLifeUI の動きはフィルターを入れていないときと同じです。<b>ON の間</b>は、フィルターが先に見て、隠すと決めた物（赤字）だけをそこで止め、残りを CLifeUI へ渡します。止めた物は CLifeUI にも届かないので、たとえば隠した青ネームのダメージは CLifeUI のダメージ一覧にも入りません。自分の矢印は自前の窓で、CLifeUI を通りません。</figcaption>
   </figure>
-  <p>ほかに、行動ウィンドウでは、CLifeUI がアイコンを足したあとに、分類「CPlus」と 4 つのアイコンを足します。CLifeUI のアイコンはそのままです。</p>
+  <p>ほかに、行動ウィンドウでは、CLifeUI がアイコンを足したあとに、分類「CPlus」と 5 つのアイコンを足します。CLifeUI のアイコンはそのままです。</p>
+  <p>5 つのうち「毒の表示 切替（CLifeUI）」は、CLifeUI にもとからある切り替えの関数（ClfTextParse の togglePoisonMsg）を、押したときに呼ぶだけのアイコンです。フィルターはこの関数を包まず、切り替えの中身も ON／OFF の保存も CLifeUI が行います。</p>
 
   <h3>CLifeUI を自分で変えているとき</h3>
   <ul>
@@ -177,7 +179,7 @@
 
   <h2 id="install">4. 入れ方</h2>
   <ol class="steps">
-    <li><b>zip を展開します。</b><code>CPlusCrowdFilter-0.1.zip</code> を展開すると、<code>ClfMods\CPlusCrowdFilter</code> フォルダができます。</li>
+    <li><b>zip を展開します。</b><code>CPlusCrowdFilter-0.2.zip</code> を展開すると、<code>ClfMods\CPlusCrowdFilter</code> フォルダができます。</li>
     <li><b>CLifeUI の中に入れます。</b><code>ClfMods\CPlusCrowdFilter</code> フォルダを、CLifeUI の <code>ClfMods</code> フォルダの中に、フォルダごと入れます。
 <pre>C:\Program Files (x86)\Electronic Arts\Ultima Online Enhanced\
   UserInterface\
@@ -188,13 +190,14 @@
         CPlusCrowdFilter\   ← ここに入れる（フォルダごと）</pre>
       Program Files の下なので、コピーのときに管理者の確認が出ます。</li>
     <li><b>ゲームを起動します。</b>起動中なら、UI を読み直します（マクロで <code>script InterfaceCore.ReloadUI()</code>）。</li>
-    <li><b>アイコンをホットバーに置きます。</b>行動ウィンドウの分類「CPlus」に、4 つのアイコンがあります。使うものをホットバーに置きます。
+    <li><b>アイコンをホットバーに置きます。</b>行動ウィンドウの分類「CPlus」に、5 つのアイコンがあります。使うものをホットバーに置きます。
       <table>
         <tr><th>アイコンの絵の文字</th><th>名前</th></tr>
         <tr><td>青ダ／切替</td><td>味方ダメージ 表示切替</td></tr>
         <tr><td>オブハン／切替</td><td>オブハン フィルタ切替</td></tr>
         <tr><td>詠唱／表示</td><td>頭上の詠唱 出し分け</td></tr>
         <tr><td>自分／矢印</td><td>自分の矢印</td></tr>
+        <tr><td>毒表示／切替</td><td>毒の表示 切替（CLifeUI）</td></tr>
       </table>
       家の記録（CPlusHomeRecord）も入れているときは、同じ「CPlus」の分類に並びます。</li>
   </ol>
@@ -243,6 +246,14 @@
     <li>OFF の間は何もしません。</li>
   </ul>
 
+  <h3>毒の表示 切替（CLifeUI）</h3>
+  <ul>
+    <li>CLifeUI にもとからある機能を、アイコンで押せるようにしたものです。元の説明は、CLifeUI の作者様の記事「<a href="https://uo.clife.work/blog/ui-module/mod-disable-pet-progress-message/">ペット訓練進行状況の頭上テキストを非表示にする（UIモジュール）</a>」の「同梱のおまけ：毒状態の頭上テキスト」にあります。</li>
+    <li>押すたびに ON／OFF。頭の上とチャット欄に、英語で「Other Poison Msg: ON」「Other Poison Msg: OFF」と出ます（CLifeUI の文のままです）。OFF と出たら、毒の文を出さない状態です。</li>
+    <li>OFF の間、他のプレイヤー・敵・他のプレイヤーのペットの毒の文（「～は吐き気がしてきた！！」など）を、頭上に出しません。消えるのは頭上だけで、チャット欄にはそのまま出ます。</li>
+    <li>自分・自分のペット・パーティの仲間の毒の文は、OFF の間も出ます。</li>
+  </ul>
+
   <h3>自分の頭上の窓の付け直し（切り替えなし）</h3>
   <p>リコールなどのあと、自分の発言や詠唱が頭上に出なくなり、UI を読み直すまで直らないことがあります。この機能は、自分が話すたびに頭上の窓を付け直して、これを防ぎます。いつも働いていて、切り替えはありません。ほかの人の頭上の窓には触りません。</p>
 
@@ -254,6 +265,7 @@
     <tr><td>オブハン フィルタ切替</td><td><code>script CPlusCrowdFilter.toggleHandles()</code></td></tr>
     <tr><td>頭上の詠唱 出し分け</td><td><code>script CPlusCrowdFilter.cycleSpells()</code></td></tr>
     <tr><td>自分の矢印</td><td><code>script CPlusCrowdFilter.toggleSelfArrow()</code></td></tr>
+    <tr><td>毒の表示 切替（CLifeUI）</td><td><code>script ClfTextParse.togglePoisonMsg()</code></td></tr>
   </table>
 
   <h2 id="safety">6. 安全について</h2>
@@ -262,14 +274,14 @@
     <li>ゲームのメモリを外から読んだり書いたりしません。</li>
     <li>ゲームとサーバの間の通信を、読んだり書き換えたりしません。このソフトからサーバへ何かを送ることもありません。</li>
     <li>ゲームの操作を自動で行いません。ボタンを押す・アイテムを使う・キャラクターを動かすといった操作はせず、画面に出す物を減らすことと、矢印を表示することだけをします。</li>
-    <li>CLifeUI のファイルは書き換えません。ゲームの標準の UI の関数を外から包んで、表示する前に出すか出さないかを決めます。フォルダを消せば、元の動きに戻ります。</li>
+    <li>CLifeUI のファイルは書き換えません。ゲームの標準の UI の関数を外から包んで、表示する前に出すか出さないかを決めます。フォルダを消せば、元の動きに戻ります（毒の表示 切替だけは CLifeUI の設定なので残ります。<a href="#remove">アンインストール</a>を見てください）。</li>
     <li>ファイルを書き出しません。保存するのは、各機能の ON／OFF だけです（<a href="#remove">ゲームの設定に残るもの</a>）。</li>
   </ul>
   <p>配布前の検査: 配る zip は、公開する前に ESET で検査しています。検査した日と検出エンジンの版、zip の SHA-256 は、GitHub のリリースの説明に書いてあります。</p>
 
   <h2 id="remove">7. アンインストール</h2>
   <ol class="steps">
-    <li>先にホットバーから、置いたアイコンを外します（残すと、押しても何も起きないアイコンになります）。</li>
+    <li>先にホットバーから、置いたアイコンを外します（残すと、押しても何も起きないアイコンになります。毒の表示 切替だけは、残すと押したときに CLifeUI の切り替えが動きます）。</li>
     <li>CLifeUI の <code>ClfMods\CPlusCrowdFilter</code> フォルダを消します。次の起動から読み込まれません。</li>
   </ol>
   <h3>ゲームの設定に残るもの</h3>
@@ -281,8 +293,9 @@
     <tr><td>同じ所の BoolVar</td><td><code>CPlusCrowdFilterHandles</code></td><td>オブハン フィルタ切替の ON／OFF</td></tr>
     <tr><td>同じ所の NumberVar</td><td><code>CPlusCrowdFilterSpellMode</code></td><td>頭上の詠唱 出し分けの状態（0 OFF・1 自分とパーティ・2 自分だけ・3 全部隠す）</td></tr>
     <tr><td>同じ所の BoolVar</td><td><code>CPlusCrowdFilterSelfArrow</code></td><td>自分の矢印の ON／OFF</td></tr>
-    <tr><td>CharacterSettings → Interface → Hotbars の UserAction</td><td>id が 6015・6016・6033・6034</td><td>ホットバーに置いたアイコン（ホットバーから外せば消えます）</td></tr>
+    <tr><td>CharacterSettings → Interface → Hotbars の UserAction</td><td>id が 6015・6016・6033・6034・6041</td><td>ホットバーに置いたアイコン（ホットバーから外せば消えます）</td></tr>
   </table>
+  <p><b>毒の表示 切替の ON／OFF は、CLifeUI の設定に保存されます。</b>混雑時のフィルターのフォルダを消しても CLifeUI がこの設定を読み続けるので、OFF にしたままだと、他のプレイヤーなどの毒の文は隠れたままです。戻すなら、フォルダを消す前にアイコンを押して ON にするか、消したあとでマクロに <code>script ClfTextParse.togglePoisonMsg()</code> を書いて切り替えてください。</p>
   <p>ほかに、ゲームがモジュールごとに作る <code>User Data\CPlusCrowdFilter\ModSettings.xml</code> が残ります。中身は、モジュールが有効かどうか・最後に読んだ版・行動ウィンドウの大きさなどの窓の設定です（このファイルは丸ごと消してかまいません）。</p>
   <p>キャラクターの設定のファイルは、ほかの UI の設定と同じファイルなので、手で書き換えるのはおすすめしません。書き換えるなら、ゲームを閉じてから、ファイルをコピーしたうえで行ってください。</p>
 
@@ -312,7 +325,7 @@
   <h3>Ultima Online に関するコピーライトとリーガル情報</h3>
   <p>(C) Electronic Arts Inc. Electronic Arts, EA, EA GAMES, the EA GAMES logo, Ultima, the UO logo and Britannia are trademarks or registered trademarks of Electronic Arts Inc. in the U.S. and/or other countries. All rights reserved.</p>
 
-  <footer>CPlusCrowdFilter 0.1 ・ 作者 BrauneRatte ・ 全文は LICENSE.txt</footer>
+  <footer>CPlusCrowdFilter 0.2 ・ 作者 BrauneRatte ・ 全文は LICENSE.txt</footer>
 </main>
 </body>
 </html>
